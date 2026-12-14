@@ -137,6 +137,10 @@ def run_parallel_pipeline(worker_count=4):
     finished_workers = 0
     processed_records = 0
     total_traffic_gb = 0.0
+    worker_counts = {
+        worker_id: 0
+        for worker_id in range(worker_count)
+    }
 
     while finished_workers < worker_count:
 
@@ -146,10 +150,11 @@ def run_parallel_pipeline(worker_count=4):
             finished_workers += 1
             continue
 
+        worker_id = result["worker_id"]
         for row in result["records"]:
-            
             processed_records += 1
             total_traffic_gb += row["traffic_gb"]
+            worker_counts[worker_id] += 1
 
     for process in workers:
         process.join()
@@ -159,6 +164,10 @@ def run_parallel_pipeline(worker_count=4):
     print("Records read:", total_records)
     print("Records processed:", processed_records)
     print("Total traffic (GB):", round(total_traffic_gb, 4))
+
+    print("\nWorker distribution:")
+    for worker_id, count in worker_counts.items():
+        print(f"Worker {worker_id}: {count} records")
 
 
 if __name__ == "__main__":
