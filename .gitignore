@@ -1,7 +1,11 @@
 
-# Python virtual environment
+# Python virtual environments
 venv/
 backend/venv/
+
+# Node dependencies
+node_modules/
+frontend/node_modules/
 
 # Python cache
 __pycache__/
@@ -9,13 +13,19 @@ __pycache__/
 
 # Environment variables
 .env
+.env.*
 
 # Database files
 *.db
 *.sqlite3
 
-# Dataset files
-data/*.csv
-
 # IDE files
 .vscode/
+
+# Build outputs
+dist/
+build/
+
+# Operating system files
+.DS_Store
+Thumbs.db

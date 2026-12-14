@@ -60,7 +60,7 @@ def load_maintenance_windows():
 
 def find_cell_incidents():
     """
-    Find runs of at least two consecutive down intervals.
+    Find runs of at least three consecutive down intervals.
 
     A missing interval or an available reading breaks the run.
     """
@@ -124,9 +124,9 @@ def find_cell_incidents():
 
 
 def finish_run(run, incidents):
-    """Save a downtime run only when it has at least two intervals."""
+    """Save a downtime run only when it has at least three intervals."""
 
-    if run["interval_count"] >= 2:
+    if run["interval_count"] >= 3:
 
         incidents.append({
             "cell_id": run["cell_id"],
